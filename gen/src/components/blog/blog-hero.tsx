@@ -3,15 +3,15 @@ import SafeImage from '@/src/components/shared/ui/safe-image';
 import Link from 'next/link';
 
 interface BlogHeroProps {
-  title: string;
-  category: string;
-  imageSrc: string;
-  imageAlt: string;
-  author: string;
-  authorImageSrc: string;
-  date: string;
-  excerpt: string;
-  href: string;
+  title?: string;
+  category?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  author?: string;
+  authorImageSrc?: string;
+  date?: string;
+  excerpt?: string;
+  href?: string;
 }
 
 const formatDisplayDate = (isoDate: string) => {
@@ -20,15 +20,15 @@ const formatDisplayDate = (isoDate: string) => {
 };
 
 const BlogHero = ({
-  title,
-  category,
-  imageSrc,
-  imageAlt,
-  author,
-  authorImageSrc,
-  date,
-  excerpt,
-  href,
+  title = 'Insights, tips, and trends from MavericksAI',
+  category = 'Featured',
+  imageSrc = '/images/placeholder-hero.jpg',
+  imageAlt = 'Hero story',
+  author = 'MavericksAI Team',
+  authorImageSrc = '/images/placeholder-author.jpg',
+  date = new Date().toISOString(),
+  excerpt = 'Practical insights and helpful tips about legal process and procedures around the world.',
+  href = '/blog/recent',
 }: BlogHeroProps) => {
   return (
     <section className="relative overflow-hidden py-16 lg:py-24" data-opai-animate data-delay="0.05">
