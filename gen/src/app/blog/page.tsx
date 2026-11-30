@@ -96,11 +96,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
 
   return (
     <>
-      <TopBanner
-        label="Breaking"
-        title="Fresh insights on legal process & AI"
-        href="/blog/recent"
-      />
+      <TopBanner posts={posts} />
       <BlogHero
         title={leadPost?.title}
         category={leadPost?.category ?? 'Featured'}
