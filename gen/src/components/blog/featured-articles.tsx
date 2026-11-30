@@ -50,7 +50,7 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
       <div className="px-4 lg:px-6 py-12 lg:py-20">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-12 gap-x-8 gap-y-16 lg:gap-y-24">
-            <div className="col-span-12 lg:col-span-8">
+            <div className="col-span-12 lg:col-span-9">
               <div className="space-y-20">
                 {categoryGroups.map(([categoryName, categoryPosts]) => (
                   <div key={categoryName} className="mb-12">
@@ -60,7 +60,7 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
                       </h2>
                       <span className="h-[1px] w-24 flex-grow bg-stroke-3/25"></span>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                       {categoryPosts.slice(0, 9).map((post) => (
                         <div key={post.slug}>
                           <BlogCard
@@ -111,7 +111,7 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-4 space-y-16">
+            <div className="col-span-12 lg:col-span-3 space-y-16">
               <BlogSidebar
                 posts={allPosts}
                 categories={categories}
