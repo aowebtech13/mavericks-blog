@@ -63,7 +63,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   if (searchValue) apiQueryParams.q = searchValue;
   if (countryValue) apiQueryParams.country = countryValue;
   if (params.page) apiQueryParams.page = typeof params.page === 'string' ? params.page : params.page[0];
-  apiQueryParams.per_page = 6;
+  apiQueryParams.per_page = 50;
 
   let posts: BlogPost[] = [];
   let allPosts: BlogPost[] = [];
