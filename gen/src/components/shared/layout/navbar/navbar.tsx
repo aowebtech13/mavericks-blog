@@ -16,6 +16,7 @@ const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'CONTRACT AND BUSINESS', href: '/blog/category/contract-and-business' },
   { label: 'DEBT AND CONSUMER', href: '/blog/category/debt-and-consumer' },
   { label: 'EMPLOYMENT', href: '/blog/category/employment' },
+    { label: 'EMPLOYMENT', href: '/blog/category/housing' },
 ];
 
 const Navbar = () => {
@@ -26,9 +27,9 @@ const Navbar = () => {
 
   return (
     <MobileMenuProvider>
-      <header
+<header
         className={cn(
-          'relative z-40 w-full border-b border-stroke-3/25 bg-transparent',
+          'relative z-40 w-full border-b border-stroke-3/25 bg-background-4',
         )}
       >
         <div className="px-4 lg:px-6">
