@@ -1,3 +1,4 @@
+import TopBanner from '@/src/components/blog/top-banner';
 import FeaturedArticles from '@/src/components/blog/featured-articles';
 import BlogHero from '@/src/components/blog/blog-hero';
 import type { BlogPost, BlogCategory } from '@/src/interface';
@@ -29,7 +30,6 @@ interface BlogPageProps {
 const BlogPage = async ({ searchParams }: BlogPageProps) => {
   const params = await searchParams;
 
-  // Fetch categories first (needed for category ID lookup)
   let categories: BlogCategory[] = [];
   try {
     const apiCategories = await getCategories();
@@ -38,7 +38,6 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     // Categories are non-critical
   }
 
-  // Determine filter values
   const categoryName = params.category
     ? (typeof params.category === 'string' ? params.category : params.category[0])
     : null;
@@ -52,7 +51,6 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     ? (typeof params.country === 'string' ? params.country : params.country[0])
     : null;
 
-  // Fetch posts from API (paginated, with optional filters)
   const apiQueryParams: Record<string, string | number> = {};
   if (categoryName) {
     const cat = categories.find((c) => c.label === categoryName);
@@ -80,24 +78,26 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     currentPage = apiResponse.meta.current_page;
     posts = allPosts;
   } catch {
-    // Backend unavailable — render with empty state
     fetchError = true;
   }
 
-  // Build date records from fetched posts (if any)
   if (!fetchError) {
     dateRecords = buildDateRecordsFromPosts(allPosts);
   }
 
   const filterType = categoryName ? 'category' : searchValue ? 'search' : dateValue ? 'date' : null;
 
-  // Find the slug for the current category from the categories list
   const currentCategorySlug = filterType === 'category' && categories.length > 0
     ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
     : null;
 
   return (
     <>
+      <TopBanner
+        label="New"
+        title="Fresh insights on legal process & AI"
+        href="/blog/recent"
+      />
       <BlogHero />
       <FeaturedArticles
         posts={posts}

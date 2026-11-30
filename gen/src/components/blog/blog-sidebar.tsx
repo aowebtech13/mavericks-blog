@@ -19,16 +19,14 @@ interface BlogSidebarProps {
 const BlogSidebar = ({
   posts = [],
   categories,
-  dateRecords = [],
   currentCategory,
   currentSearch,
-  currentDate,
   currentCountry = null,
 }: BlogSidebarProps) => {
   return (
     <RevealAnimation delay={0.1}>
       <aside
-        className="border-stroke-1/11 from-background-3 to-background-5 w-full max-w-full space-y-[70px] rounded-lg border bg-radial-[52.78%_57.9%_at_3.87%_7.86%] px-8 py-10.5 lg:max-w-[370px]"
+        className="space-y-[60px] lg:max-w-[340px]"
         aria-label="Blog filters and recent articles"
       >
         <BlogSearchBox

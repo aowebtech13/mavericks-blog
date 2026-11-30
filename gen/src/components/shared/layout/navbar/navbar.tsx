@@ -1,37 +1,29 @@
 'use client';
 
 import logo from '@/public/images/logo/logo-dark.png';
-import RevealAnimation from '@/src/components/animation/reveal-animation';
 import MobileMenu from '@/src/components/shared/layout/mobile-menu/mobile-menu';
-import PrimaryLinkButton from '@/src/components/shared/ui/button/primary-link-button';
+import MobileMenuButton from './mobile-menu-button';
 import { MobileMenuProvider } from '@/src/context/MobileMenuContext';
 import { useNavbarScroll } from '@/src/hooks/useScrollHeader';
 import { cn } from '@/src/utils/cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import MobileMenuButton from './mobile-menu-button';
 import { getCategories } from '@/src/services/categories';
 import { getPopularTags } from '@/src/services/tags';
 import { apiCategoriesToBlogCategories } from '@/src/utils/apiTransformers';
-
 import { useSearchParams } from 'next/navigation';
 
 const Navbar = () => {
   const { isScrolled } = useNavbarScroll(150);
-  const [menuDropdownId, setMenuDropdownId] = useState<string | null>(null);
   const [categories, setCategories] = useState<{ label: string; href: string; slug: string }[]>([]);
   const [trendingLabels, setTrendingLabels] = useState<{ label: string; href: string }[]>([]);
   const searchParams = useSearchParams();
-  const currentSearch = searchParams?.get('search') ?? '';
   const currentCategory = searchParams?.get('category') ?? '';
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      getCategories().catch(() => []),
-      getPopularTags().catch(() => []),
-    ])
+    Promise.all([getCategories().catch(() => []), getPopularTags().catch(() => [])])
       .then(([apiCategories, apiTags]) => {
         if (cancelled) return;
         const blogCategories = apiCategoriesToBlogCategories(apiCategories);
@@ -49,33 +41,26 @@ const Navbar = () => {
           }))
         );
       })
-      .catch(() => {
-        // Categories and tags are non-critical for the mobile menu
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const handleMenuHover = (dropdownId?: string | null) => {
-    setMenuDropdownId(dropdownId || null);
-  };
-
   return (
     <MobileMenuProvider>
       <header
-        onMouseLeave={() => handleMenuHover(null)}
         className={cn(
-          'lp:max-w-[1290px]! fixed top-5 left-1/2 z-50 mx-auto w-full max-w-[350px] -translate-x-1/2 rounded-[20px] transition-all duration-500 ease-in-out min-[425px]:max-w-[375px] min-[500px]:max-w-[450px] sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px]',
-          isScrolled && 'top-2!'
+          'fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-in-out',
+          isScrolled ? 'bg-background-5/80 backdrop-blur-md border-b border-stroke-3/25' : 'bg-transparent',
         )}
       >
-        <RevealAnimation direction="up" offset={100} delay={0.1} instant>
-          <div className="bg-background-13/60 flex items-center justify-between rounded-[20px] px-1.5 py-2.5 backdrop-blur-[25px] xl:py-0">
-            <div>
+        <div className="main-container relative z-10">
+          <div className="flex items-center justify-between h-16 lg:h-20 px-4 lg:px-0">
+            <div className="flex items-center gap-3">
               <Link href="/blog">
                 <span className="sr-only">Blog</span>
-                <figure className="hidden lg:block lg:max-w-[198px]">
+                <figure className="hidden lg:block max-w-[198px]">
                   <Image src={logo} alt="Mavericksai " className="h-auto w-full" priority />
                 </figure>
                 <figure className="block max-w-[110px] lg:hidden">
@@ -83,56 +68,34 @@ const Navbar = () => {
                 </figure>
               </Link>
             </div>
-            <nav className="hidden items-center xl:flex">
-              <ul className="flex items-center gap-4">
-                <li className="py-2.5">
+            <nav className="hidden items-center gap-8 xl:flex">
+              <ul className="flex items-center gap-6">
+                <li>
                   <Link
-                    href="https://www.mavericksai.tech/"
-                    className="text-tagline-3 font-system flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal text-white/60 transition-all duration-200 hover:text-white"
+                    href="/blog"
+                    className={cn(
+                      'text-tagline-3 font-system font-normal transition-colors duration-200',
+                      currentCategory === '' ? 'text-white/90' : 'text-white/60 hover:text-white/90',
+                    )}
                   >
                     Home
                   </Link>
                 </li>
-                <li className="py-2.5">
+                <li>
                   <Link
-                    href="https://blog.mavericksai.tech/blog"
-                    className="text-tagline-3 font-system flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal text-white/60 transition-all duration-200 hover:text-white"
+                    href="/blog/recent"
+                    className="text-tagline-3 font-system font-normal text-white/60 transition-colors duration-200 hover:text-white/90"
                   >
-                    Blog
-                  </Link>
-                </li>
-                <li className="py-2.5">
-                  <Link
-                    href="https://blog.mavericksai.tech/blog/recent"
-                    className="text-tagline-3 font-system flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal text-white/60 transition-all duration-200 hover:text-white"
-                  >
-                    Recent Posts
-                  </Link>
-                </li>
-                <li className="py-2.5">
-                  <Link
-                    href="https://www.mavericksai.tech/"
-                    className="text-tagline-3 font-system flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal text-white/60 transition-all duration-200 hover:text-white"
-                  >
-                    Register
-                  </Link>
-                </li>
-                <li className="py-2.5">
-                  <Link
-                    href="https://www.mavericksai.tech/"
-                    className="text-tagline-3 font-system flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal text-white/60 transition-all duration-200 hover:text-white"
-                  >
-                    Login
+                    Recent
                   </Link>
                 </li>
               </ul>
-             
             </nav>
             <MobileMenuButton />
           </div>
-        </RevealAnimation>
+        </div>
+        <MobileMenu menuData={[]} categories={categories} trendingLabels={trendingLabels} />
       </header>
-      <MobileMenu menuData={[]} categories={categories} trendingLabels={trendingLabels} />
     </MobileMenuProvider>
   );
 };
