@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import RevealAnimation from '@/src/components/animation/reveal-animation';
 import BlogPagination from '@/src/components/blog/blog-pagination';
 import BlogSidebar from '@/src/components/blog/blog-sidebar';
 import { BlogCard } from '@/src/components/shared/ui/card/blog-card';
