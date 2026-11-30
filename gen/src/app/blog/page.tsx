@@ -91,16 +91,29 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
     : null;
 
+  const leadPost = posts[0];
+  const remainingPosts = posts.slice(1);
+
   return (
     <>
       <TopBanner
-        label="New"
+        label="Breaking"
         title="Fresh insights on legal process & AI"
         href="/blog/recent"
       />
-      <BlogHero />
+      <BlogHero
+        title={leadPost?.title}
+        category={leadPost?.category ?? 'Featured'}
+        imageSrc={leadPost?.thumbnail}
+        imageAlt={leadPost?.title ?? 'Hero story'}
+        author={leadPost?.author}
+        authorImageSrc={leadPost?.authorImage}
+        date={leadPost?.publishDate}
+        excerpt={leadPost?.description}
+        href={leadPost ? `/blog/${leadPost.slug}` : '/blog/recent'}
+      />
       <FeaturedArticles
-        posts={posts}
+        posts={remainingPosts}
         allPosts={allPosts}
         totalPages={totalPages}
         currentPage={currentPage}
