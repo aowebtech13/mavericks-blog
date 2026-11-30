@@ -16,11 +16,6 @@ const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'CONTRACT AND BUSINESS', href: '/blog/category/contract-and-business' },
   { label: 'DEBT AND CONSUMER', href: '/blog/category/debt-and-consumer' },
   { label: 'EMPLOYMENT', href: '/blog/category/employment' },
-  { label: 'FAMILY LAW', href: '/blog/category/family-law' },
-  { label: 'HOUSING', href: '/blog/category/housing' },
-  { label: 'IMMIGRATION', href: '/blog/category/immigration' },
-  { label: 'PERSONAL INJURY', href: '/blog/category/personal-injury' },
-  { label: 'PROBATE & ESTATE', href: '/blog/category/probate-and-estate' },
 ];
 
 const Navbar = () => {
@@ -33,7 +28,7 @@ const Navbar = () => {
     <MobileMenuProvider>
       <header
         className={cn(
-          'relative z-40 w-full border-b border-stroke-3/25 bg-background-5/40 backdrop-blur-[10px]',
+          'relative z-40 w-full border-b border-stroke-3/25 bg-transparent',
         )}
       >
         <div className="px-4 lg:px-6">
@@ -51,25 +46,27 @@ const Navbar = () => {
             </div>
             <nav className="hidden lg:flex items-center gap-8">
               <ul className="flex items-center gap-10 text-sm uppercase tracking-wider font-normal">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        'transition-colors duration-200',
-                        item.label === 'Home'
-                          ? isHome
+                {NAV_ITEMS.map((item) => {
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className={cn(
+                          'transition-colors duration-200',
+                          item.label === 'Home'
+                            ? isHome
+                              ? 'text-white/90'
+                              : 'text-white/60 hover:text-white/90'
+                            : currentCategory === item.label
                             ? 'text-white/90'
-                            : 'text-white/60 hover:text-white/90'
-                          : currentCategory === item.label.toLowerCase().replace(' & ', '-').replace(' ', '-')
-                          ? 'text-white/90'
-                          : 'text-white/60 hover:text-white/90',
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                            : 'text-white/60 hover:text-white/90',
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
             <div className="flex items-center gap-3">
