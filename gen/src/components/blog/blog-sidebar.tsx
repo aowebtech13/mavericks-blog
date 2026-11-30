@@ -12,7 +12,7 @@ interface BlogSidebarProps {
   dateRecords?: BlogDateRecord[];
   currentCategory: string | null;
   currentSearch: string | null;
-  currentDate: string | null;
+  currentDate?: string | null;
   currentCountry?: string | null;
 }
 

@@ -37,7 +37,6 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
   totalPages,
   currentPage,
   categories,
-  dateRecords,
   currentCategory,
   currentCategorySlug,
   currentSearch,
