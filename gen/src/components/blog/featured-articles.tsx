@@ -49,83 +49,80 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
 
   return (
     <section aria-label="Blog listing">
-      <div className="main-container">
-        <div className="flex flex-col items-start gap-y-16 lg:flex-row lg:gap-x-14 xl:gap-x-20">
-          <BlogSidebar
-            posts={allPosts}
-            categories={categories}
-            dateRecords={dateRecords}
-            currentCategory={currentCategory}
-            currentSearch={currentSearch}
-            currentDate={currentDate}
-            currentCountry={currentCountry}
-          />
-
-          <RevealAnimation delay={0.2}>
-            <div className="w-full flex-auto space-y-40 pb-20 lg:pb-40">
-              <div className="space-y-24">
-                <div className="grid grid-cols-12 gap-x-6 gap-y-[50px] 2xl:gap-x-10">
-                  {categoryGroups.map(([categoryName, categoryPosts]) => (
-                    <div
-                      key={categoryName}
-                      className="col-span-12 lg:col-span-7 xl:col-span-8"
-                    >
-                      <div className="mb-8">
-                        <h2 className="text-sora-heading-5 font-normal text-white/90 tracking-tight">
-                          {categoryName}
-                        </h2>
-                        <span className="mt-2 inline-block h-[1px] w-20 bg-stroke-3/25"></span>
-                      </div>
-                      <div className="grid grid-cols-12 gap-x-6 gap-y-[40px] lg:gap-x-8 xl:gap-x-12">
-                        {categoryPosts.slice(0, 6).map((post) => (
-                          <div key={post.slug} className="col-span-12 lg:col-span-6">
-                            <BlogCard
-                              title={post.title}
-                              href={`/blog/${post.slug}`}
-                              imageSrc={post.thumbnail}
-                              imageAlt={post.title}
-                              author={post.author}
-                              authorImageSrc={post.authorImage}
-                              date={post.publishDate}
-                              category={categoryLabel(post)}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                      {categoryPosts.length > 6 && (
-                        <Link
-                          href={`/blog/category/${currentCategorySlug ?? ''}`}
-                          className="mt-8 inline-flex items-center gap-1 text-tagline-3 font-system font-normal text-opai-cyan/80 hover:text-opai-cyan transition-colors"
-                        >
-                          View all {categoryName} posts
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            className="size-3 shrink-0 stroke-current transition-transform duration-200 group-hover:translate-x-1"
-                            aria-hidden
-                          >
-                            <path d="M6.75 13.5L11.25 9L6.75 4.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      )}
+      <div className="px-4 lg:px-6 py-12 lg:py-20">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-12 gap-x-8 gap-y-16 lg:gap-y-24">
+            <div className="col-span-12 lg:col-span-8">
+              <div className="space-y-20">
+                {categoryGroups.map(([categoryName, categoryPosts]) => (
+                  <div key={categoryName} className="mb-12">
+                    <div className="flex items-center gap-3 mb-8">
+                      <h2 className="text-sora-heading-5 lg:text-sora-heading-4 font-normal text-white/90 tracking-tight">
+                        {categoryName}
+                      </h2>
+                      <span className="h-[1px] w-24 flex-grow bg-stroke-3/25"></span>
                     </div>
-                  ))}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                      {categoryPosts.slice(0, 9).map((post) => (
+                        <div key={post.slug}>
+                          <BlogCard
+                            title={post.title}
+                            href={`/blog/${post.slug}`}
+                            imageSrc={post.thumbnail}
+                            imageAlt={post.title}
+                            author={post.author}
+                            authorImageSrc={post.authorImage}
+                            date={post.publishDate}
+                            category={categoryLabel(post)}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    {categoryPosts.length > 9 && (
+                      <Link
+                        href={`/blog/category/${currentCategorySlug ?? ''}`}
+                        className="mt-6 inline-flex items-center gap-2 text-tagline-3 font-system font-normal text-opai-cyan/80 hover:text-opai-cyan transition-colors"
+                      >
+                        View all {categoryName} stories
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          className="size-3 shrink-0 stroke-current transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden
+                        >
+                          <path d="M6.75 13.5L11.25 9L6.75 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </Link>
+                    )}
+                  </div>
+                ))}
+                <div className="mt-12 lg:mt-20">
+                  <BlogPagination
+                    totalPages={totalPages}
+                    currentPage={currentPage}
+                    currentCategory={currentCategory}
+                    currentCategorySlug={currentCategorySlug}
+                    currentSearch={currentSearch}
+                    currentDate={currentDate}
+                    pageParam="page"
+                  />
                 </div>
-                <BlogPagination
-                  totalPages={totalPages}
-                  currentPage={currentPage}
-                  currentCategory={currentCategory}
-                  currentCategorySlug={currentCategorySlug}
-                  currentSearch={currentSearch}
-                  currentDate={currentDate}
-                  pageParam="page"
-                />
               </div>
             </div>
-          </RevealAnimation>
+
+            <div className="col-span-12 lg:col-span-4 space-y-16">
+              <BlogSidebar
+                posts={allPosts}
+                categories={categories}
+                currentCategory={currentCategory}
+                currentSearch={currentSearch}
+                currentCountry={currentCountry}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
