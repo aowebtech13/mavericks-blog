@@ -4,7 +4,6 @@ import logo from '@/public/images/logo/logo-dark.png';
 import MobileMenu from '@/src/components/shared/layout/mobile-menu/mobile-menu';
 import MobileMenuButton from './mobile-menu-button';
 import { MobileMenuProvider } from '@/src/context/MobileMenuContext';
-import { useNavbarScroll } from '@/src/hooks/useScrollHeader';
 import { cn } from '@/src/utils/cn';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -15,7 +14,6 @@ import { apiCategoriesToBlogCategories } from '@/src/utils/apiTransformers';
 import { useSearchParams } from 'next/navigation';
 
 const Navbar = () => {
-  const { isScrolled } = useNavbarScroll(150);
   const [categories, setCategories] = useState<{ label: string; href: string; slug: string }[]>([]);
   const [trendingLabels, setTrendingLabels] = useState<{ label: string; href: string }[]>([]);
   const searchParams = useSearchParams();
@@ -51,30 +49,29 @@ const Navbar = () => {
     <MobileMenuProvider>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-in-out',
-          isScrolled ? 'bg-background-5/80 backdrop-blur-md border-b border-stroke-3/25' : 'bg-transparent',
+          'relative z-40 w-full border-b border-stroke-3/25 bg-background-5/40 backdrop-blur-[10px]',
         )}
       >
-        <div className="main-container relative z-10">
-          <div className="flex items-center justify-between h-16 lg:h-20 px-4 lg:px-0">
-            <div className="flex items-center gap-3">
+        <div className="px-4 lg:px-6">
+          <div className="flex items-center justify-between h-20 lg:h-24">
+            <div className="flex items-center gap-4 shrink-0">
               <Link href="/blog">
                 <span className="sr-only">Blog</span>
-                <figure className="hidden lg:block max-w-[198px]">
+                <figure className="hidden lg:block max-w-[220px]">
                   <Image src={logo} alt="Mavericksai " className="h-auto w-full" priority />
                 </figure>
-                <figure className="block max-w-[110px] lg:hidden">
+                <figure className="block max-w-[120px] lg:hidden">
                   <Image src={logo} alt="Mavericksai " className="block w-full" priority />
                 </figure>
               </Link>
             </div>
-            <nav className="hidden items-center gap-8 xl:flex">
-              <ul className="flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-8">
+              <ul className="flex items-center gap-10 text-sm uppercase tracking-wider font-normal">
                 <li>
                   <Link
                     href="/blog"
                     className={cn(
-                      'text-tagline-3 font-system font-normal transition-colors duration-200',
+                      'transition-colors duration-200',
                       currentCategory === '' ? 'text-white/90' : 'text-white/60 hover:text-white/90',
                     )}
                   >
@@ -84,14 +81,31 @@ const Navbar = () => {
                 <li>
                   <Link
                     href="/blog/recent"
-                    className="text-tagline-3 font-system font-normal text-white/60 transition-colors duration-200 hover:text-white/90"
+                    className="text-white/60 transition-colors duration-200 hover:text-white/90"
                   >
                     Recent
                   </Link>
                 </li>
+                {categories.map((cat) => (
+                  <li key={cat.slug}>
+                    <Link
+                      href={cat.href}
+                      className={cn(
+                        'transition-colors duration-200',
+                        currentCategory === cat.label
+                          ? 'text-white/90'
+                          : 'text-white/60 hover:text-white/90',
+                      )}
+                    >
+                      {cat.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
-            <MobileMenuButton />
+            <div className="flex items-center gap-3">
+              <MobileMenuButton />
+            </div>
           </div>
         </div>
         <MobileMenu menuData={[]} categories={categories} trendingLabels={trendingLabels} />
