@@ -19,9 +19,6 @@ const RecentArticles = ({ posts = [], limit = 3 }: RecentArticlesProps) => {
 
   return (
     <div>
-      <p className="lg:text-sora-heading-5 text-sora-heading-6 mb-6 font-normal text-white/90">
-        Recent articles
-      </p>
       <div className="space-y-4">
         {recent.map((post) => (
           <article key={post.slug}>
