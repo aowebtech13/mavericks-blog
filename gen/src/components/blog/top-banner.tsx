@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { cn } from '@/src/utils/cn';
 import { PrimaryButtonArrowIcon } from '@/src/components/shared/icon';
 import type { BlogPost } from '@/src/interface';
@@ -28,13 +29,30 @@ const TopBanner = ({ posts }: TopBannerProps) => {
     <section className="relative overflow-hidden bg-background-6 border-b border-stroke-3/25" aria-label="Breaking news banner">
       <div className="px-4 lg:px-6">
         <div className="relative flex items-center justify-between gap-4 px-4 lg:px-0 py-3 lg:py-4">
-          <div className="relative z-10 flex items-center gap-2 shrink-0 transition-opacity duration-500 ease-in-out" style={{ opacity: 1 }}>
-            <span className="relative z-10 inline-block px-2.5 py-[1px] rounded-full bg-opai-red/10 border border-opai-red/20 text-[10px] uppercase tracking-widest font-system font-normal text-opai-red animate-pulse">
-              Breaking
-            </span>
-            <h2 className="relative z-10 text-tagline-3 font-normal text-white/90">
-              {post.title}
-            </h2>
+          <div className="relative z-10 flex items-center gap-4 shrink-0">
+            <div
+              key={`image-${activeIndex}`}
+              className="relative overflow-hidden rounded-lg w-20 h-12 lg:w-24 lg:h-14 flex-shrink-0 animate-slide-in"
+            >
+              <Image
+                src={post.thumbnail}
+                alt={post.title}
+                fill
+                className="object-cover"
+                sizes="96px"
+              />
+            </div>
+            <div
+              key={`text-${activeIndex}`}
+              className="relative z-10 flex flex-col items-start gap-1 animate-slide-in"
+            >
+              <span className="relative z-10 inline-block px-2.5 py-[1px] rounded-full bg-opai-red/10 border border-opai-red/20 text-[10px] uppercase tracking-widest font-system font-normal text-opai-red animate-pulse">
+                Breaking
+              </span>
+              <h2 className="relative z-10 text-tagline-3 font-normal text-white/90">
+                {post.title}
+              </h2>
+            </div>
           </div>
           <Link
             href={`/blog/${post.slug}`}

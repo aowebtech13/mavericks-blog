@@ -16,6 +16,21 @@ body {
   @apply opacity-0;
 }
 
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@utility animate-slide-in {
+  animation: slide-in 0.5s ease-out forwards;
+}
+
 /* ========== CONTAINER ========== */
 
 @utility main-container {
