@@ -60,7 +60,7 @@ const BlogHero = ({
                 href={href}
                 className="mt-2 lg:mt-0 block"
               >
-                <h1 className="text-sora-heading-3 lg:text-sora-heading-1 font-normal text-white tracking-tight leading-[110%]">
+                <h1 className="text-sora-heading-4 lg:text-sora-heading-2 font-normal text-white tracking-tight leading-[110%]">
                   {title}
                 </h1>
               </Link>
