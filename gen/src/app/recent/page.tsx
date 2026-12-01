@@ -57,9 +57,21 @@ const RecentPostsPage = async ({ searchParams }: RecentPostsPageProps) => {
 
   const blogPosts = apiPostsToBlogPosts(posts);
 
+  const heroPosts = blogPosts.slice(0, 4).map((post) => ({
+    title: post.title,
+    category: post.category ?? 'Recent',
+    imageSrc: post.thumbnail,
+    imageAlt: post.title ?? 'Hero story',
+    author: post.author,
+    authorImageSrc: post.authorImage,
+    date: post.publishDate,
+    excerpt: post.description,
+    href: `/${post.slug}`,
+  }));
+
   return (
     <>
-      <BlogHero />
+      <BlogHero posts={heroPosts} />
       <RecentPosts
         posts={blogPosts}
         totalPages={totalPages}

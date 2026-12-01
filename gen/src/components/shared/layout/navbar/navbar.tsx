@@ -11,12 +11,13 @@ import { useSearchParams } from 'next/navigation';
 
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'Home', href: '/' },
-  { label: 'Recent', href: '/recent' },
+  { label: 'IMMIGRATION', href: '/immigration' },
   { label: 'CIVIL RIGHT', href: '/category/civil-right' },
   { label: 'CONTRACT AND BUSINESS', href: '/category/contract-and-business' },
   { label: 'DEBT AND CONSUMER', href: '/category/debt-and-consumer' },
   { label: 'EMPLOYMENT', href: '/category/employment' },
-    { label: 'EMPLOYMENT', href: '/category/housing' },
+    { label: 'HOUSING', href: '/category/housing' },
+     { label: 'FAMILY LAW', href: '/family-law' },
 ];
 
 const Navbar = () => {
