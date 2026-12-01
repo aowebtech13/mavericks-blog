@@ -15,10 +15,6 @@ const BlogSearchBox = (props: Readonly<BlogSearchBoxProps>) => {
   const searchParams = useSearchParams();
   const [value, setValue] = useState(defaultValue);
 
-  useEffect(() => {
-    setValue(defaultValue);
-  }, [defaultValue]);
-
   const handleSubmit: ComponentPropsWithoutRef<'form'>['onSubmit'] = (e) => {
     e.preventDefault();
     const q = value.trim();
