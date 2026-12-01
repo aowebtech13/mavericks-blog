@@ -26,6 +26,12 @@ const Navbar = () => {
   const currentSearch = searchParams?.get('search') ?? '';
   const isHome = currentCategory === '' && currentSearch === '';
 
+  // Convert NAV_ITEMS to CategoryItem format for mobile menu (exclude Home and Recent)
+  const categoryItems = NAV_ITEMS.filter(item => item.label !== 'Home').map(item => ({
+    label: item.label,
+    href: item.href,
+  }));
+
   return (
     <MobileMenuProvider>
 <header
@@ -76,7 +82,7 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-        <MobileMenu menuData={[]} categories={[]} trendingLabels={[]} />
+        <MobileMenu menuData={[]} categories={categoryItems} trendingLabels={[]} />
       </header>
     </MobileMenuProvider>
   );
