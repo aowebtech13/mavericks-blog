@@ -16,9 +16,6 @@ interface CategoriesProps {
 const Categories = ({ items, currentCategory, totalCount = 0 }: CategoriesProps) => {
   return (
     <div>
-      <p className="lg:text-sora-heading-5 text-sora-heading-6 mb-6 font-normal text-white/90">
-        Categories
-      </p>
       <ul>
         <li>
           <Link

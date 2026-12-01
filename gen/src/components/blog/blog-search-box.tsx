@@ -25,7 +25,7 @@ const BlogSearchBox = (props: Readonly<BlogSearchBoxProps>) => {
       params.delete('search');
     }
     params.delete('page');
-    router.push(`/blog?${params.toString()}`);
+    router.push(`/?${params.toString()}`);
   };
 
   const handleReset = () => {
@@ -33,7 +33,7 @@ const BlogSearchBox = (props: Readonly<BlogSearchBoxProps>) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('search');
     params.delete('page');
-    router.push(`/blog?${params.toString()}`);
+    router.push(`/?${params.toString()}`);
   };
 
   const hasValue = value.trim().length > 0;

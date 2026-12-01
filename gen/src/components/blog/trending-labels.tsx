@@ -44,9 +44,6 @@ function TrendingLabels({ items, currentCategory }: Readonly<TrendingLabelsProps
 
   return (
     <div>
-      <p className="lg:text-sora-heading-5 text-sora-heading-6 mb-6 font-normal text-white/90">
-        Trending label
-      </p>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
         <TrendingLabelLink label="All" isActive={allIsActive} />
         {items.map((item) => (
