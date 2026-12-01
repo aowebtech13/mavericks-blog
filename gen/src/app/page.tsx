@@ -91,23 +91,23 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
     : null;
 
-  const leadPost = posts[0];
+  const heroPosts = posts.slice(0, 4).map((post) => ({
+    title: post.title,
+    category: post.category ?? 'Featured',
+    imageSrc: post.thumbnail,
+    imageAlt: post.title ?? 'Hero story',
+    author: post.author,
+    authorImageSrc: post.authorImage,
+    date: post.publishDate,
+    excerpt: post.description,
+    href: `/blog/${post.slug}`,
+  }));
   const remainingPosts = posts.slice(1);
 
   return (
     <>
       <TopBanner posts={posts} />
-      <BlogHero
-        title={leadPost?.title}
-        category={leadPost?.category ?? 'Featured'}
-        imageSrc={leadPost?.thumbnail}
-        imageAlt={leadPost?.title ?? 'Hero story'}
-        author={leadPost?.author}
-        authorImageSrc={leadPost?.authorImage}
-        date={leadPost?.publishDate}
-        excerpt={leadPost?.description}
-        href={leadPost ? `/blog/${leadPost.slug}` : '/blog/recent'}
-      />
+      <BlogHero posts={heroPosts} />
       <FeaturedArticles
         posts={remainingPosts}
         allPosts={allPosts}
