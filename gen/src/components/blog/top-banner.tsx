@@ -67,7 +67,7 @@ const TopBanner = ({ posts }: TopBannerProps) => {
           <div className="h-full bg-opai-red origin-left scale-x-0 animate-[pulse_5s_infinite]" />
         </div>
         {posts.length > 1 && (
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+          <div className="absolute bottom-0.5 lg:bottom-2 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
             {posts.map((_, i) => (
               <button
                 key={i}
