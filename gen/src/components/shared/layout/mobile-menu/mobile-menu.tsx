@@ -50,7 +50,7 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
     >
       <div className="space-y-4 p-5 sm:p-8 lg:p-9">
         <div className="flex items-center justify-between">
-          <Link href="/blog">
+          <Link href="/">
             <span className="sr-only">Blog</span>
             <figure className="max-w-[110px]">
               <Image src={logoSmall} alt="MavericksAI " width={110} height={20} className="block h-auto w-full" />
@@ -80,11 +80,11 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
             {/* Recent Posts link */}
             <li>
               <Link
-                href="https://blog.mavericksai.tech/blog/recent"
+                href="/recent"
                 onClick={closeMenu}
                 className={cn(
                   'font-system text-tagline-3 block text-left transition-all duration-500 ease-in-out py-2.5',
-                  isActiveLink('/blog/recent')
+                  isActiveLink('/recent')
                     ? 'font-semibold text-white'
                     : 'font-normal text-white/70'
                 )}

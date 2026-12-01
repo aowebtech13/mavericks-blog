@@ -10,13 +10,13 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
 const NAV_ITEMS: { label: string; href: string }[] = [
-  { label: 'Home', href: '/blog' },
-  { label: 'Recent', href: '/blog/recent' },
-  { label: 'CIVIL RIGHT', href: '/blog/category/civil-right' },
-  { label: 'CONTRACT AND BUSINESS', href: '/blog/category/contract-and-business' },
-  { label: 'DEBT AND CONSUMER', href: '/blog/category/debt-and-consumer' },
-  { label: 'EMPLOYMENT', href: '/blog/category/employment' },
-    { label: 'EMPLOYMENT', href: '/blog/category/housing' },
+  { label: 'Home', href: '/' },
+  { label: 'Recent', href: '/recent' },
+  { label: 'CIVIL RIGHT', href: '/category/civil-right' },
+  { label: 'CONTRACT AND BUSINESS', href: '/category/contract-and-business' },
+  { label: 'DEBT AND CONSUMER', href: '/category/debt-and-consumer' },
+  { label: 'EMPLOYMENT', href: '/category/employment' },
+    { label: 'EMPLOYMENT', href: '/category/housing' },
 ];
 
 const Navbar = () => {
@@ -35,7 +35,7 @@ const Navbar = () => {
         <div className="px-4 lg:px-6">
           <div className="flex items-center justify-between h-20 lg:h-24">
             <div className="flex items-center gap-4 shrink-0">
-              <Link href="/blog">
+              <Link href="/">
                 <span className="sr-only">Blog</span>
                 <figure className="hidden lg:block max-w-[220px]">
                   <Image src={logo} alt="Mavericksai " className="h-auto w-full" priority />

@@ -33,10 +33,10 @@ function buildPageUrl(
   const q = params.toString();
   if (currentCategorySlug) {
     return q
-      ? `/blog/category/${currentCategorySlug}?${q}`
-      : `/blog/category/${currentCategorySlug}`;
+      ? `/category/${currentCategorySlug}?${q}`
+      : `/category/${currentCategorySlug}`;
   }
-  return q ? `/blog?${q}` : '/blog';
+  return q ? `/?${q}` : '/';
 }
 
 export interface BlogPaginationProps {

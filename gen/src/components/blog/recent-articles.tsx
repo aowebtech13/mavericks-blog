@@ -26,7 +26,7 @@ const RecentArticles = ({ posts = [], limit = 3 }: RecentArticlesProps) => {
         {recent.map((post) => (
           <article key={post.slug}>
             <Link
-              href={`/blog/${post.slug}`}
+              href={`/${post.slug}`}
               className="border-stroke-3/25 group flex items-center gap-x-3.5 rounded-md border pr-0.5"
             >
               <figure className="h-[90px] w-[110px] shrink-0 overflow-hidden rounded-md">

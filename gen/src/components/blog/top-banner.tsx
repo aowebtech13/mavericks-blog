@@ -55,7 +55,7 @@ const TopBanner = ({ posts }: TopBannerProps) => {
             </div>
           </div>
           <Link
-            href={`/blog/${post.slug}`}
+            href={`/${post.slug}`}
             className={cn(
               'relative z-10 inline-flex items-center gap-1.5 rounded-full border border-stroke-3/25 bg-white/5 px-3.5 py-1.5 text-[11px] font-system font-normal text-white/70 transition-all duration-300 hover:bg-white/10 hover:border-white/30',
             )}

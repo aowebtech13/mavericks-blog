@@ -18,7 +18,7 @@ interface RecentPostsProps {
 const categoryLabel = (post: BlogPost) => post.category?.trim() || post.tags?.[0] || 'Blog';
 
 const buildRecentUrl = (page: number): string =>
-  page > 1 ? `/blog/recent?page=${page}` : '/blog/recent';
+  page > 1 ? `/recent?page=${page}` : '/recent';
 
 const RecentPosts: FC<RecentPostsProps> = ({
   posts,
@@ -56,7 +56,7 @@ const RecentPosts: FC<RecentPostsProps> = ({
                   >
                     <BlogCard
                       title={post.title}
-                      href={`/blog/${post.slug}`}
+                      href={`/${post.slug}`}
                       imageSrc={post.thumbnail}
                       imageAlt={post.title}
                       author={post.author}
