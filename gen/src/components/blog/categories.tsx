@@ -22,7 +22,7 @@ const Categories = ({ items, currentCategory, totalCount = 0 }: CategoriesProps)
       <ul>
         <li>
           <Link
-            href="/blog"
+            href="/"
             aria-current={currentCategory === null ? 'page' : undefined}
             className={cn(
               'flex items-center justify-between rounded-md p-2 transition-all duration-500',
@@ -40,7 +40,7 @@ const Categories = ({ items, currentCategory, totalCount = 0 }: CategoriesProps)
           return (
             <li key={slug}>
               <Link
-                href={isSelected ? '/blog' : `/blog/category/${slug}`}
+                href={isSelected ? '/' : `/category/${slug}`}
                 aria-current={isSelected ? 'page' : undefined}
                 className={cn(
                   'flex items-center justify-between rounded-md p-2 transition-all duration-500',

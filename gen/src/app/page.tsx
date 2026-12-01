@@ -100,7 +100,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     authorImageSrc: post.authorImage,
     date: post.publishDate,
     excerpt: post.description,
-    href: `/blog/${post.slug}`,
+    href: `/${post.slug}`,
   }));
   const remainingPosts = posts.slice(1);
 

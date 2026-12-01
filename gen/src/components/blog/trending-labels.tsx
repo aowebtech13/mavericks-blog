@@ -20,10 +20,10 @@ interface TrendingLabelLinkProps {
 function TrendingLabelLink({ label, isActive, slug }: Readonly<TrendingLabelLinkProps> & { slug?: string }) {
   const href =
     label === 'All' || isActive
-      ? '/blog'
+      ? '/'
       : slug
-        ? `/blog/category/${slug}`
-        : `/blog?category=${encodeURIComponent(label)}`;
+        ? `/category/${slug}`
+        : `/?category=${encodeURIComponent(label)}`;
   return (
     <Link
       href={href}
