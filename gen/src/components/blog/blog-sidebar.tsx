@@ -38,14 +38,9 @@ const BlogSidebar = ({
 }: BlogSidebarProps) => {
   return (
     <RevealAnimation delay={0.1}>
-      <aside className="space-y-8" aria-label="Blog filters and recent articles">
+      <aside className="space-y-6" aria-label="Blog filters and recent articles">
         <Widget title="Search">
-          <BlogSearchBox
-            defaultValue={currentSearch ?? ''}
-            categories={categories.map((cat) => ({ label: cat.label, slug: cat.slug }))}
-            defaultCategory={currentCategory ?? ''}
-            defaultCountry={currentCountry ?? ''}
-          />
+          <BlogSearchBox defaultValue={currentSearch ?? ''} />
         </Widget>
 
         <Widget title="Categories">
