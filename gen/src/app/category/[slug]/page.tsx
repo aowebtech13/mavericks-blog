@@ -96,9 +96,21 @@ const CategoryPage = async ({ params, searchParams }: CategoryPageProps) => {
     dateRecords = buildDateRecordsFromPosts(allPosts);
   }
 
+  const heroPosts = posts.map((post) => ({
+    title: post.title,
+    category: post.category ?? categoryName,
+    imageSrc: post.thumbnail,
+    imageAlt: post.title ?? 'Hero story',
+    author: post.author,
+    authorImageSrc: post.authorImage,
+    date: post.publishDate,
+    excerpt: post.description,
+    href: `/${post.slug}`,
+  }));
+
   return (
     <>
-      <BlogHero />
+      <BlogHero posts={heroPosts} />
       <FeaturedArticles
         posts={posts}
         allPosts={allPosts}
