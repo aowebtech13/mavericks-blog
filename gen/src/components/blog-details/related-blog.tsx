@@ -45,7 +45,7 @@ const RelatedBlog: FC<RelatedBlogProps> = ({ posts, currentSlug }) => {
           {related.map((post) => (
             <article key={post.slug} className="h-full">
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/${post.slug}`}
                 className="border-stroke-3/25 group flex h-full items-center gap-x-3.5 rounded-md border p-2 transition-colors hover:border-stroke-3/50"
               >
                 <figure className="h-[90px] w-[110px] shrink-0 overflow-hidden rounded-md">

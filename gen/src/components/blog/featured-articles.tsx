@@ -65,7 +65,7 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
                         <div key={post.slug}>
                           <BlogCard
                             title={post.title}
-                            href={`/blog/${post.slug}`}
+                            href={`/${post.slug}`}
                             imageSrc={post.thumbnail}
                             imageAlt={post.title}
                             author={post.author}
@@ -78,7 +78,7 @@ const FeaturedArticles: FC<FeaturedArticlesProps> = ({
                     </div>
                     {categoryPosts.length > 9 && (
                       <Link
-                        href={`/blog/category/${currentCategorySlug ?? ''}`}
+                        href={`/category/${currentCategorySlug ?? ''}`}
                         className="mt-6 inline-flex items-center gap-2 text-tagline-3 font-system font-normal text-opai-cyan/80 hover:text-opai-cyan transition-colors"
                       >
                         View all {categoryName} stories
