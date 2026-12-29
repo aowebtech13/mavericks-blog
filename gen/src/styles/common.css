@@ -4,6 +4,144 @@ body {
   @apply font-system antialiased;
 }
 
+p {
+  color: #c4d2ee;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 23.7px;
+  font-weight: 400;
+  font-style: normal;
+  font-variant: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  letter-spacing: normal;
+  word-spacing: 0px;
+  vertical-align: baseline;
+}
+
+h1 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 120%;
+}
+
+h2 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 120%;
+}
+
+h3 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 130%;
+}
+
+h4 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 130%;
+}
+
+h5 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 140%;
+}
+
+h6 {
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0);
+  font-family: Unbounded, Sora, Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: normal;
+  font-kerning: auto;
+  font-optical-sizing: auto;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-align: start;
+  text-indent: 0px;
+  line-height: 140%;
+}
+
 [data-ns-animate] {
   @apply opacity-0;
 }

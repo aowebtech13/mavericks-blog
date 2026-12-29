@@ -33,11 +33,9 @@ const SearchResultItem = ({ post }: SearchResultItemProps) => {
             <span className="text-[10px] uppercase tracking-widest font-system font-normal text-opai-cyan/80 border border-opai-cyan/20 rounded-full bg-white/5 px-2.5 py-[1px] inline-block mb-2 block">
               {post.category?.trim() || post.tags?.[0] || 'Blog'}
             </span>
-            <Link href={`/${post.slug}`} className="block">
-              <h3 className="text-sora-heading-6 block font-normal text-white/90 transition-colors duration-200 hover:text-white leading-[140%] mb-1 line-clamp-2">
-                {post.title}
-              </h3>
-            </Link>
+            <h3 className="text-sora-heading-6 block font-normal text-white/90 transition-colors duration-200 hover:text-white leading-[140%] mb-1 line-clamp-2">
+              {post.title}
+            </h3>
             <div className="mt-2 flex items-center gap-x-3 text-white/50">
               <figure className="size-5 overflow-hidden rounded-full border border-stroke-3/25 shrink-0">
                 <SafeImage
