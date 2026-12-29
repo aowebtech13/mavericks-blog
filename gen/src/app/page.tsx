@@ -77,20 +77,14 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   let heroPostsA: BlogPost[] = [];
   let heroPostsB: BlogPost[] = [];
 
-  if (categories.length >= 2) {
-    try {
-      const resA = await getPosts({ category: categories[0].id, per_page: 4 });
-      heroPostsA = apiPostsToBlogPosts(resA.data);
-    } catch {
-      heroPostsA = [];
-    }
-    try {
-      const resB = await getPosts({ category: categories[1].id, per_page: 4 });
-      heroPostsB = apiPostsToBlogPosts(resB.data);
-    } catch {
-      heroPostsB = [];
-    }
-  } else {
+  try {
+    const [resA, resB] = await Promise.all([
+      getPosts({ category: categories[0]?.id, per_page: 4 }),
+      getPosts({ category: categories[1]?.id, per_page: 4 }),
+    ]);
+    heroPostsA = apiPostsToBlogPosts(resA.data);
+    heroPostsB = apiPostsToBlogPosts(resB.data);
+  } catch {
     heroPostsA = [];
     heroPostsB = [];
   }

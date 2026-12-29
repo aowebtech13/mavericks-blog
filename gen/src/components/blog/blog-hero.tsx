@@ -38,6 +38,19 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
     return () => clearInterval(timer);
   }, [posts.length]);
 
+  const [isHovering, setIsHovering] = useState(false);
+
+  useEffect(() => {
+    if (isHovering) return undefined;
+    if (posts.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % posts.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isHovering, posts.length]);
+
+  const total = posts.length;
+  const nextIndex = activeIndex + 1 >= total ? 0 : activeIndex + 1;
   const post = posts[activeIndex];
   if (!post) return null;
 
@@ -46,14 +59,20 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
   };
 
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24" data-opai-animate data-delay="0.05">
+    <section
+      className="relative overflow-hidden py-16 lg:py-24"
+      data-opai-animate
+      data-delay="0.05"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
       <div className="px-4 lg:px-6">
-        <article className="max-w-[1200px] mx-auto group">
+        <article className="group mx-auto max-w-[1200px]">
           <Link href={post.href}>
             <figure
               key={`hero-image-${activeIndex}`}
               className={cn(
-                'h-[520px] w-full overflow-hidden rounded-[3px] mb-6 lg:mb-8 animate-slide-in',
+                'animate-slide-in mb-6 h-[520px] w-full overflow-hidden rounded-[3px] lg:mb-8'
               )}
             >
               <SafeImage
@@ -65,16 +84,16 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
               />
             </figure>
           </Link>
-          <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
             <div
               key={`hero-meta-${activeIndex}`}
-              className="flex items-center gap-2 animate-slide-in"
+              className="animate-slide-in flex items-center gap-2"
             >
-              <span className="inline-block px-2 py-[1px] rounded-full bg-opai-red/10 border border-opai-red/20 text-[10px] uppercase tracking-widest font-system font-normal text-opai-red">
+              <span className="bg-opai-red/10 border-opai-red/20 font-system text-opai-red inline-block rounded-full border px-2 py-[1px] text-[10px] font-normal tracking-widest uppercase">
                 {post.category}
               </span>
-              <span className="h-3 w-[1px] bg-stroke-3/25"></span>
-              <span className="text-[11px] font-system font-normal text-white/50">
+              <span className="bg-stroke-3/25 h-3 w-[1px]"></span>
+              <span className="font-system text-[11px] font-normal text-white/50">
                 {formatDisplayDate(post.date)}
               </span>
             </div>
@@ -82,9 +101,9 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
               <Link
                 key={`hero-title-${activeIndex}`}
                 href={post.href}
-                className="mt-2 lg:mt-0 block animate-slide-in"
+                className="animate-slide-in mt-2 block lg:mt-0"
               >
-                <h1 className="text-sora-heading-4 lg:text-sora-heading-2 font-normal text-white tracking-tight leading-[110%]">
+                <h1 className="text-sora-heading-4 lg:text-sora-heading-2 leading-[110%] font-normal tracking-tight text-white">
                   {post.title}
                 </h1>
               </Link>
@@ -92,9 +111,9 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
           </div>
           <div
             key={`hero-author-${activeIndex}`}
-            className="mt-6 lg:mt-8 flex items-center gap-4 text-white/60 animate-slide-in"
+            className="animate-slide-in mt-6 flex items-center gap-4 text-white/60 lg:mt-8"
           >
-            <figure className="size-7 overflow-hidden rounded-full border border-stroke-3/25 shrink-0">
+            <figure className="border-stroke-3/25 size-7 shrink-0 overflow-hidden rounded-full border">
               <SafeImage
                 src={post.authorImageSrc}
                 alt={post.author}
@@ -103,28 +122,76 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
                 className="size-full object-cover"
               />
             </figure>
-            <div className="space-y-0.5 flex-grow">
-              <h4 className="font-system text-tagline-3 font-normal text-white/90">{post.author}</h4>
-              <p className="font-system text-tagline-4 font-normal text-white/50">
-                {post.excerpt}
-              </p>
+            <div className="flex-grow space-y-0.5">
+              <h4 className="font-system text-tagline-3 font-normal text-white/90">
+                {post.author}
+              </h4>
+              <p className="font-system text-tagline-4 font-normal text-white/50">{post.excerpt}</p>
             </div>
           </div>
 
-          {posts.length > 1 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-              {posts.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => handleSlideChange(i)}
-                  className={cn(
-                    'h-2 w-2 rounded-full transition-all duration-300',
-                    activeIndex === i ? 'bg-white' : 'bg-white/30 hover:bg-white/60',
-                  )}
-                  aria-label={`Slide ${i + 1}`}
-                />
-              ))}
-            </div>
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => handleSlideChange(nextIndex)}
+                aria-label="Next slide"
+                className="border-stroke-3/25 bg-background-4/70 hover:bg-background-7 absolute top-1/2 right-4 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border text-white/80 backdrop-blur transition-colors hover:text-white"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSlideChange(activeIndex === 0 ? total - 1 : activeIndex - 1)}
+                aria-label="Previous slide"
+                className="border-stroke-3/25 bg-background-4/70 hover:bg-background-7 absolute top-1/2 left-4 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border text-white/80 backdrop-blur transition-colors hover:text-white"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M10 3.5L5.5 8L10 12.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <div className="absolute bottom-6 left-1/2 z-20 flex gap-2">
+                {posts.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleSlideChange(i)}
+                    className={cn(
+                      'h-2 w-2 rounded-full transition-all duration-300',
+                      activeIndex === i ? 'bg-white' : 'bg-white/30 hover:bg-white/60'
+                    )}
+                    aria-label={`Slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </article>
       </div>
