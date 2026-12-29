@@ -31,7 +31,7 @@ const Navbar = () => {
   const [query, setQuery] = useState<string>('');
 
   // Convert NAV_ITEMS to CategoryItem format for mobile menu (exclude Home and Recent)
-  const categoryItems = NAV_ITEMS.filter(item => item.label !== 'Home').map(item => ({
+  const categoryItems = NAV_ITEMS.filter((item) => item.label !== 'Home').map((item) => ({
     label: item.label,
     href: item.href,
   }));
@@ -39,22 +39,23 @@ const Navbar = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
-    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+    const params = new URLSearchParams();
+    if (currentCategory) params.set('category', currentCategory);
+    if (currentSearch) params.set('search', currentSearch);
+    if (pathname.startsWith('/blog')) params.set('country', searchParams.get('country') ?? '');
+    params.set('q', query.trim());
+    router.push(`/search?${params.toString()}`);
   };
 
   return (
     <MobileMenuProvider>
-      <header
-        className={cn(
-          'relative z-40 w-full border-b border-stroke-3/25 bg-background-4',
-        )}
-      >
+      <header className={cn('border-stroke-3/25 bg-background-4 relative z-40 w-full border-b')}>
         <div className="px-4 lg:px-6">
-          <div className="flex items-center justify-between h-20 lg:h-24">
-            <div className="flex items-center gap-4 shrink-0">
+          <div className="flex h-20 items-center justify-between lg:h-24">
+            <div className="flex shrink-0 items-center gap-4">
               <Link href="/">
                 <span className="sr-only">Blog</span>
-                <figure className="hidden lg:block max-w-[220px]">
+                <figure className="hidden max-w-[220px] lg:block">
                   <Image src={logo} alt="Mavericksai " className="h-auto w-full" priority />
                 </figure>
                 <figure className="block max-w-[120px] lg:hidden">
@@ -63,7 +64,7 @@ const Navbar = () => {
               </Link>
             </div>
 
-            <nav className="hidden lg:flex items-center gap-8 text-sm uppercase tracking-wider font-normal">
+            <nav className="hidden items-center gap-8 text-sm font-normal tracking-wider uppercase lg:flex">
               <ul className="flex items-center gap-8">
                 {NAV_ITEMS.map((item) => {
                   return (
@@ -77,8 +78,8 @@ const Navbar = () => {
                               ? 'text-white/90'
                               : 'text-white/60 hover:text-white/90'
                             : currentCategory === item.label
-                            ? 'text-white/90'
-                            : 'text-white/60 hover:text-white/90',
+                              ? 'text-white/90'
+                              : 'text-white/60 hover:text-white/90'
                         )}
                       >
                         {item.label}
@@ -90,32 +91,45 @@ const Navbar = () => {
             </nav>
 
             <div className="flex items-center gap-3">
-              <form onSubmit={handleSearch} className="hidden md:flex lg:hidden items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 w-[253px]">
+              <form
+                onSubmit={handleSearch}
+                className="border-stroke-3/25 bg-background-3/40 hidden w-[246px] items-center gap-2 rounded-md border px-3 py-2 xl:flex"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width={16}
                   height={16}
                   viewBox="0 0 16 16"
                   fill="none"
-                  className="text-white/50 shrink-0"
+                  className="shrink-0 text-white/50"
                 >
                   <circle cx={8} cy={8} r={7} stroke="currentColor" strokeWidth={1.5} />
-                  <path d="M12 12L14.5 14.5" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" />
+                  <path
+                    d="M12 12L14.5 14.5"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                  />
                 </svg>
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search..."
-                  className="flex-1 bg-transparent text-sm text-white placeholder-white/30 outline-none w-full"
+                  className="w-full flex-1 bg-transparent text-sm text-white placeholder-white/30 outline-none"
                 />
               </form>
-              <CountryDropdown basePath={pathname} className="hidden md:block lg:hidden" />
+              <CountryDropdown basePath="/search" className="hidden xl:block" />
               <MobileMenuButton />
             </div>
           </div>
         </div>
-        <MobileMenu menuData={[]} categories={categoryItems} trendingLabels={[]} countries={COUNTRIES} />
+        <MobileMenu
+          menuData={[]}
+          categories={categoryItems}
+          trendingLabels={[]}
+          countries={COUNTRIES}
+        />
       </header>
     </MobileMenuProvider>
   );

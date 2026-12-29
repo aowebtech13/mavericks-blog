@@ -6,7 +6,6 @@ import { useMobileMenuContext } from '@/src/context/MobileMenuContext';
 import { cn } from '@/src/utils/cn';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 export interface MobileMenuItem {
   id: string;
@@ -20,7 +19,7 @@ export interface MobileMenuGroup {
   submenu: MobileMenuItem[];
 }
 
-import { COUNTRIES, type Country } from '@/src/data/countries';
+import type { Country } from '@/src/data/countries';
 
 interface CategoryItem {
   label: string;
@@ -41,8 +40,6 @@ const MobileMenu = ({
   countries = [],
 }: MobileMenuProps) => {
   const { isOpen, closeMenu } = useMobileMenuContext();
-  const pathname = usePathname();
-
   return (
     <aside
       className={cn(
@@ -103,7 +100,7 @@ const MobileMenu = ({
                 title={item.title}
                 hasSubmenu={item.submenu.length > 0}
               >
-                {item?.submenu?.map((subItem, idx) => (
+                {item?.submenu?.map((subItem) => (
                   <li key={subItem.id}>
                     <Link href={subItem.href} onClick={closeMenu} className="text-nav-item">
                       {subItem.label}
@@ -121,7 +118,7 @@ const MobileMenu = ({
                     <Link
                       href={`/blog?country=${country.code}`}
                       onClick={closeMenu}
-                      className="nav-link-mobile flex items-center gap-2"
+                      className="text-nav-item flex items-center gap-2"
                     >
                       <span className="relative inline-flex size-4 overflow-hidden rounded-sm">
                         <Image
