@@ -5,7 +5,7 @@ export const DEFAULT_TITLE = 'MaverisksAi - Nine specialists Legaltech. One comm
 export const DEFAULT_DESCRIPTION =
   'MaverisksaAI - Specialist Legaltech agents that research, draft, review, monitor and strategise across legal, regulatory, governance, risk and compliance work for Contracts & documents';
 export const DEFAULT_IMAGE_URL =
-  'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798538621/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_01_55_AM_rkjrkb.png';
+  'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png';
 
 const defaultMetadata: Metadata = {
   metadataBase: new URL(DEFAULT_URL),
