@@ -34,15 +34,14 @@ interface MobileMenuProps {
   countries?: Country[];
 }
 
-const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMenuProps) => {
+const MobileMenu = ({
+  menuData,
+  categories = [],
+  trendingLabels = [],
+  countries = [],
+}: MobileMenuProps) => {
   const { isOpen, closeMenu } = useMobileMenuContext();
   const pathname = usePathname();
-
-  const isActiveLink = (href: string) =>
-    pathname === href || (href !== '#' && pathname.startsWith(href + '/'));
-
-  const isActiveCategory = (href: string) =>
-    href === '/blog' ? pathname === '/blog' : pathname === href || pathname.startsWith(href + '/');
 
   return (
     <aside
@@ -55,8 +54,14 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
         <div className="flex items-center justify-between">
           <Link href="https://www.mavericksai.tech">
             <span className="sr-only">Blog</span>
-            <figure className="max-w-[110px]">
-              <Image src={logoSmall} alt="MavericksAI " width={110} height={20} className="block h-auto w-full" />
+            <figure className="max-w-[115px]">
+              <Image
+                src={logoSmall}
+                alt="MavericksAI "
+                width={115}
+                height={25}
+                className="block h-auto w-full"
+              />
             </figure>
           </Link>
           <MenuCloseButton />
@@ -66,32 +71,27 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
           <ul className="space-y-2">
             {/* Home link */}
             <li>
-              <Link
-                href="/"
-                onClick={closeMenu}
-                className={cn(
-                  'font-system text-tagline-3 block text-left transition-all duration-500 ease-in-out py-2.5',
-                  isActiveLink('/')
-                    ? 'font-semibold text-white'
-                    : 'font-normal text-white/70'
-                )}
-              >
+              <Link href="/" onClick={closeMenu} className="text-nav-item">
                 Home
+              </Link>
+            </li>
+
+            {/* Client Login link */}
+            <li>
+              <Link
+                href="https://www.mavericksai.tech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="text-nav-item"
+              >
+                Client Login
               </Link>
             </li>
 
             {/* Recent Posts link */}
             <li>
-              <Link
-                href="/recent"
-                onClick={closeMenu}
-                className={cn(
-                  'font-system text-tagline-3 block text-left transition-all duration-500 ease-in-out py-2.5',
-                  isActiveLink('/recent')
-                    ? 'font-semibold text-white'
-                    : 'font-normal text-white/70'
-                )}
-              >
+              <Link href="/recent" onClick={closeMenu} className="text-nav-item">
                 Recent Posts
               </Link>
             </li>
@@ -105,17 +105,7 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
               >
                 {item?.submenu?.map((subItem, idx) => (
                   <li key={subItem.id}>
-                    <Link
-                      href={subItem.href}
-                      onClick={closeMenu}
-                      className={cn(
-                        'font-system text-tagline-3 ml-4 block text-left transition-all duration-500 ease-in-out',
-                        idx === 0 ? 'py-1.5' : 'py-2.5',
-                        isActiveLink(subItem.href)
-                          ? 'font-semibold text-white'
-                          : 'font-normal text-white/70'
-                      )}
-                    >
+                    <Link href={subItem.href} onClick={closeMenu} className="text-nav-item">
                       {subItem.label}
                     </Link>
                   </li>
@@ -123,22 +113,39 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
               </MobileMenuItem>
             ))}
 
+            {/* Countries section */}
+            {countries.length > 0 && (
+              <MobileMenuItem id="countries" title="Countries" hasSubmenu>
+                {countries.map((country) => (
+                  <li key={country.code}>
+                    <Link
+                      href={`/blog?country=${country.code}`}
+                      onClick={closeMenu}
+                      className="nav-link-mobile flex items-center gap-2"
+                    >
+                      <span className="relative inline-flex size-4 overflow-hidden rounded-sm">
+                        <Image
+                          src={country.flag}
+                          alt={country.name}
+                          fill
+                          sizes="16px"
+                          className="object-cover"
+                          unoptimized
+                        />
+                      </span>
+                      <span>{country.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </MobileMenuItem>
+            )}
+
             {/* Categories section */}
             {categories.length > 0 && (
               <MobileMenuItem id="categories" title="Categories" hasSubmenu>
-                {categories.map((cat, idx) => (
+                {categories.map((cat) => (
                   <li key={cat.href + cat.label}>
-                    <Link
-                      href={cat.href}
-                      onClick={closeMenu}
-                      className={cn(
-                        'font-system text-tagline-3 ml-4 block text-left transition-all duration-500 ease-in-out',
-                        idx === 0 ? 'py-1.5' : 'py-2.5',
-                        isActiveCategory(cat.href)
-                          ? 'font-semibold text-white'
-                          : 'font-normal text-white/70'
-                      )}
-                    >
+                    <Link href={cat.href} onClick={closeMenu} className="text-nav-item">
                       {cat.label}
                     </Link>
                   </li>
@@ -149,19 +156,9 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
             {/* Trending labels section */}
             {trendingLabels.length > 0 && (
               <MobileMenuItem id="trending-labels" title="Trending label" hasSubmenu>
-                {trendingLabels.map((tag, idx) => (
+                {trendingLabels.map((tag) => (
                   <li key={tag.href + tag.label}>
-                    <Link
-                      href={tag.href}
-                      onClick={closeMenu}
-                      className={cn(
-                        'font-system text-tagline-3 ml-4 block text-left transition-all duration-500 ease-in-out',
-                        idx === 0 ? 'py-1.5' : 'py-2.5',
-                        isActiveCategory(tag.href)
-                          ? 'font-semibold text-white'
-                          : 'font-normal text-white/70'
-                      )}
-                    >
+                    <Link href={tag.href} onClick={closeMenu} className="text-nav-item">
                       {tag.label}
                     </Link>
                   </li>

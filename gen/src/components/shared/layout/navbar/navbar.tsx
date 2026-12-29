@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import CountryDropdown from '@/src/components/blog/country-dropdown';
+import { COUNTRIES } from '@/src/data/countries';
 
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'Home', href: '/' },
@@ -89,7 +90,7 @@ const Navbar = () => {
             </nav>
 
             <div className="flex items-center gap-3">
-              <form onSubmit={handleSearch} className="hidden md:flex items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 w-[203px]">
+              <form onSubmit={handleSearch} className="hidden md:flex lg:hidden items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 w-[253px]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width={16}
@@ -109,12 +110,12 @@ const Navbar = () => {
                   className="flex-1 bg-transparent text-sm text-white placeholder-white/30 outline-none w-full"
                 />
               </form>
-              <CountryDropdown basePath={pathname} className="hidden md:block" />
+              <CountryDropdown basePath={pathname} className="hidden md:block lg:hidden" />
               <MobileMenuButton />
             </div>
           </div>
         </div>
-        <MobileMenu menuData={[]} categories={categoryItems} trendingLabels={[]} />
+        <MobileMenu menuData={[]} categories={categoryItems} trendingLabels={[]} countries={COUNTRIES} />
       </header>
     </MobileMenuProvider>
   );

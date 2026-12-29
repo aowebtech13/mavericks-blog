@@ -179,6 +179,10 @@ h6 {
   @apply relative overflow-hidden before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:origin-right before:scale-x-0 before:bg-white before:transition-transform before:duration-500 before:content-[''] group-hover/nav-item:before:origin-left group-hover/nav-item:before:scale-x-100;
 }
 
+@utility nav-link-mobile {
+  @apply font-system text-tagline-3 block text-left font-normal text-white/70 transition-all duration-500 ease-in-out py-2.5 hover:text-white;
+}
+
 @utility footer-link {
   @apply relative overflow-hidden before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:origin-right before:scale-x-0 before:bg-white before:transition-transform before:duration-500 before:content-[''] hover:before:origin-left hover:before:scale-x-100;
 }
