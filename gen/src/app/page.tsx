@@ -61,32 +61,34 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   }
 
   const categoryName = params.category
-    ? (typeof params.category === 'string' ? params.category : params.category[0])
+    ? typeof params.category === 'string'
+      ? params.category
+      : params.category[0]
     : null;
   const searchValue = params.search
-    ? (typeof params.search === 'string' ? params.search : params.search[0])
+    ? typeof params.search === 'string'
+      ? params.search
+      : params.search[0]
     : null;
   const dateValue = params.date
-    ? (typeof params.date === 'string' ? params.date : params.date[0])
+    ? typeof params.date === 'string'
+      ? params.date
+      : params.date[0]
     : null;
   const countryValue = params.country
-    ? (typeof params.country === 'string' ? params.country : params.country[0])
+    ? typeof params.country === 'string'
+      ? params.country
+      : params.country[0]
     : null;
 
-  // Fetch hero posts from two different categories so the two carousels differ
-  let heroPostsA: BlogPost[] = [];
-  let heroPostsB: BlogPost[] = [];
+  // Fetch hero posts so the hero slider has content
+  let heroPostsSource: BlogPost[] = [];
 
   try {
-    const [resA, resB] = await Promise.all([
-      getPosts({ category: categories[0]?.id, per_page: 4 }),
-      getPosts({ category: categories[1]?.id, per_page: 4 }),
-    ]);
-    heroPostsA = apiPostsToBlogPosts(resA.data);
-    heroPostsB = apiPostsToBlogPosts(resB.data);
+    const [resA] = await Promise.all([getPosts({ category: categories[0]?.id, per_page: 4 })]);
+    heroPostsSource = apiPostsToBlogPosts(resA.data);
   } catch {
-    heroPostsA = [];
-    heroPostsB = [];
+    heroPostsSource = [];
   }
 
   const apiQueryParams: Record<string, string | number> = {};
@@ -98,7 +100,8 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   }
   if (searchValue) apiQueryParams.q = searchValue;
   if (countryValue) apiQueryParams.country = countryValue;
-  if (params.page) apiQueryParams.page = typeof params.page === 'string' ? params.page : params.page[0];
+  if (params.page)
+    apiQueryParams.page = typeof params.page === 'string' ? params.page : params.page[0];
   apiQueryParams.per_page = 50;
 
   let posts: BlogPost[] = [];
@@ -125,23 +128,12 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
 
   const filterType = categoryName ? 'category' : searchValue ? 'search' : dateValue ? 'date' : null;
 
-  const currentCategorySlug = filterType === 'category' && categories.length > 0
-    ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
-    : null;
+  const currentCategorySlug =
+    filterType === 'category' && categories.length > 0
+      ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
+      : null;
 
-  const heroPosts = heroPostsA.map((post) => ({
-    title: post.title,
-    category: post.category ?? 'Featured',
-    imageSrc: post.thumbnail,
-    imageAlt: post.title ?? 'Hero story',
-    author: post.author,
-    authorImageSrc: post.authorImage,
-    date: post.publishDate,
-    excerpt: post.description,
-    href: `/${post.slug}`,
-  }));
-
-  const heroPostsSecondary = heroPostsB.map((post) => ({
+  const heroPostsForSlider = heroPostsSource.map((post) => ({
     title: post.title,
     category: post.category ?? 'Featured',
     imageSrc: post.thumbnail,
@@ -158,10 +150,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
   return (
     <>
       <TopBanner posts={posts} />
-      <BlogHero posts={heroPosts} />
-      {heroPostsSecondary.length > 0 && (
-        <BlogHero posts={heroPostsSecondary} />
-      )}
+      <BlogHero posts={heroPostsForSlider} />
       <FeaturedArticles
         posts={remainingPosts}
         allPosts={allPosts}
@@ -169,12 +158,12 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
         currentPage={currentPage}
         categories={categories}
         dateRecords={dateRecords}
-         currentCategory={filterType === 'category' ? categoryName : null}
-         currentCategorySlug={currentCategorySlug}
-         currentSearch={filterType === 'search' ? searchValue : null}
-         currentDate={filterType === 'date' ? dateValue : null}
-         currentCountry={countryValue}
-       />
+        currentCategory={filterType === 'category' ? categoryName : null}
+        currentCategorySlug={currentCategorySlug}
+        currentSearch={filterType === 'search' ? searchValue : null}
+        currentDate={filterType === 'date' ? dateValue : null}
+        currentCountry={countryValue}
+      />
     </>
   );
 };

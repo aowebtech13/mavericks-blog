@@ -29,6 +29,7 @@ const formatDisplayDate = (isoDate: string) => {
 
 const BlogHero = ({ posts }: BlogHeroProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
     if (posts.length <= 1) return undefined;
@@ -37,17 +38,6 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
     }, 5000);
     return () => clearInterval(timer);
   }, [posts.length]);
-
-  const [isHovering, setIsHovering] = useState(false);
-
-  useEffect(() => {
-    if (isHovering) return undefined;
-    if (posts.length <= 1) return undefined;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % posts.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isHovering, posts.length]);
 
   const total = posts.length;
   const nextIndex = activeIndex + 1 >= total ? 0 : activeIndex + 1;
