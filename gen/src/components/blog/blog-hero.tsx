@@ -29,7 +29,6 @@ const formatDisplayDate = (isoDate: string) => {
 
 const BlogHero = ({ posts }: BlogHeroProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
     if (posts.length <= 1) return undefined;
@@ -53,8 +52,6 @@ const BlogHero = ({ posts }: BlogHeroProps) => {
       className="relative overflow-hidden py-16 lg:py-24"
       data-opai-animate
       data-delay="0.05"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
     >
       <div className="px-4 lg:px-6">
         <article className="group mx-auto max-w-[1200px]">
