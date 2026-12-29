@@ -19,7 +19,7 @@ export async function generateMetadata({
   try {
     const apiPost = await getPost(slug);
     return buildMetadata(
-      `${apiPost.title} - revolutionizing legal practice in Nigeria | mavericksAI`,
+      `${apiPost.title} - MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence | Legaltech`,
       apiPost.excerpt ?? undefined,
       fullUrl,
       apiPost.featured_image ?? undefined,
@@ -32,7 +32,7 @@ export async function generateMetadata({
       },
     );
   } catch {
-    return buildMetadata('Revolutionizing legal practice in Nigeria | mavericksAI', undefined, fullUrl);
+    return buildMetadata('MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence | legaltech', undefined, fullUrl);
   }
 }
 

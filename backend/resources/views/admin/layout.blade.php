@@ -175,6 +175,26 @@
         }
         trix-editor ul { list-style: disc; }
         trix-editor ol { list-style: decimal; }
+        trix-editor h2 { font-size: 1.5rem; }
+        trix-editor h3 { font-size: 1.25rem; }
+        trix-editor table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        trix-editor th,
+        trix-editor td {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            color: #e2e8f0;
+        }
+        trix-editor th {
+            background: rgba(255, 255, 255, 0.06);
+            font-weight: 600;
+            color: #ffffff;
+        }
         trix-editor img {
             max-width: 100%;
             border-radius: 0.5rem;
@@ -367,8 +387,63 @@
                             attachment.remove();
                         });
                 });
+
+                var toolbar = editorElement.toolbarElement;
+                if (toolbar && !toolbar.querySelector('.trix-button-group--custom')) {
+                    var buttonRow = toolbar.querySelector('.trix-button-row');
+                    if (buttonRow) {
+                        var group = document.createElement('span');
+                        group.className = 'trix-button-group trix-button-group--custom';
+                        group.innerHTML =
+                            '<button type="button" class="trix-button trix-button--icon" data-trix-action="x-heading-2" title="Heading 2" tabindex="-1">' +
+                            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8v2H4z"/><path d="M4 12h8v2H4z"/><path d="M14 6h6v2h-6z"/><path d="M14 12h2v2h-2z"/></svg>' +
+                            '</button>' +
+                            '<button type="button" class="trix-button trix-button--icon" data-trix-action="x-heading-3" title="Heading 3" tabindex="-1">' +
+                            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4v2H4z"/><path d="M4 10h5v2H4z"/><path d="M4 14h4v2H4z"/><path d="M14 6h2v6h-2z"/></svg>' +
+                            '</button>' +
+                            '<button type="button" class="trix-button trix-button--icon" data-trix-action="x-table" title="Table" tabindex="-1">' +
+                            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>' +
+                            '</button>';
+                        buttonRow.appendChild(group);
+                    }
+                }
+
+                editorElement.addEventListener('trix-action-invoke', function (event) {
+                    var actionName = (event.detail && event.detail.attributes && event.detail.attributes.actionName) || null;
+                    if (!actionName) return;
+                    var editor = editorElement.editorController.editor;
+                    if (actionName === 'x-heading-2' || actionName === 'x-heading-3') {
+                        insertTrixHeading(editor, editorElement, actionName === 'x-heading-2' ? 2 : 3);
+                    } else if (actionName === 'x-table') {
+                        insertTrixTable(editor, editorElement);
+                    }
+                });
             });
         });
+
+        function insertTrixHeading(editor, editorElement, level) {
+            var tag = 'h' + level;
+            var sel = window.getSelection();
+            var text = (sel && sel.toString ? sel.toString() : '').trim();
+            var html = text ? ('<' + tag + '>' + escapeTrixHtml(text) + '</' + tag + '>') : ('<' + tag + '><br></' + tag + '>');
+            editor.insertHTML(html);
+            editorElement.focus();
+        }
+
+        function insertTrixTable(editor, editorElement) {
+            var html = '<table>' +
+                '<thead><tr><th>Header</th><th>Header</th></tr></thead>' +
+                '<tbody><tr><td>Cell</td><td>Cell</td></tr><tr><td>Cell</td><td>Cell</td></tr></tbody>' +
+                '</table>';
+            editor.insertHTML(html);
+            editorElement.focus();
+        }
+
+        function escapeTrixHtml(text) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(text));
+            return div.innerHTML;
+        }
     </script>
 </head>
 <body class="min-h-screen bg-night-900 font-grotesque text-slate-200">
