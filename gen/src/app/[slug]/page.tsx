@@ -32,7 +32,7 @@ export async function generateMetadata({
       },
     );
   } catch {
-    return buildMetadata('Post Not Found - revolutionizing legal practice in Nigeria | mavericksAI', undefined, fullUrl);
+    return buildMetadata('Revolutionizing legal practice in Nigeria | mavericksAI', undefined, fullUrl);
   }
 }
 
