@@ -12,9 +12,9 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Blog ~Deploy specialized AI agents ',
+  title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
   description:
-    'Insights, tips, and trends from maverisks on SEO, keyword research, and AI-powered content.',
+    'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
 };
 
 interface BlogPageProps {

@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@mavericks.com'],
+            ['email' => 'Admin@mavericksai.tech'],
             [
-                'name' => 'mavericksAi Admin',
-                'password' => bcrypt('KpRDFasswAdREmin1'),
+                'name' => 'MavericksAI Admin',
+                'password' => bcrypt('MavericksAI01@'),
                 'is_admin' => true,
             ]
         );
