@@ -27,12 +27,55 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       return {
         title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
         description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+        openGraph: {
+          title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+          description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+          type: 'website',
+          images: [
+            {
+              url: 'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+              width: 1200,
+              height: 630,
+            },
+          ],
+        },
+        twitter: {
+          card: 'summary_large_image',
+          title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+          description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+          images: [
+            'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+          ],
+        },
       };
     }
   } catch {
     // Fall through to default
   }
-  return { title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence' };
+  return {
+    title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+    description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+    openGraph: {
+      title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+      description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+      type: 'website',
+      images: [
+        {
+          url: 'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+      description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
+      images: [
+        'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+      ],
+    },
+  };
 }
 
 const CategoryPage = async ({ params, searchParams }: CategoryPageProps) => {

@@ -14,6 +14,28 @@ export const metadata: Metadata = {
   title: 'Recent Posts ~Deploy specialized AI agents ',
   description:
     'Browse the most recently published posts on MavericksAI — fresh insights, tips, and trends.',
+  openGraph: {
+    title: 'Recent Posts ~Deploy specialized AI agents ',
+    description:
+      'Browse the most recently published posts on MavericksAI — fresh insights, tips, and trends.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Recent Posts ~Deploy specialized AI agents ',
+    description:
+      'Browse the most recently published posts on MavericksAI — fresh insights, tips, and trends.',
+    images: [
+      'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798547284/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_04_27_AM_z8ifm6.png',
+    ],
+  },
 };
 
 interface RecentPostsPageProps {
