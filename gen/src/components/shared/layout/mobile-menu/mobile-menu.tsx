@@ -50,7 +50,7 @@ const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMe
     >
       <div className="space-y-4 p-5 sm:p-8 lg:p-9">
         <div className="flex items-center justify-between">
-          <Link href="/">
+          <Link href="https://www.mavericksai.tech">
             <span className="sr-only">Blog</span>
             <figure className="max-w-[110px]">
               <Image src={logoSmall} alt="MavericksAI " width={110} height={20} className="block h-auto w-full" />

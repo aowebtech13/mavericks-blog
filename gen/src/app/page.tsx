@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+  title: 'MavericksAI Blog | Global GRC, Legaltech AI & Regulatory Intelligence',
   description:
     'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
 };
