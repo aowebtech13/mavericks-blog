@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-export const DEFAULT_URL = 'https://next-saas-next.vercel.app/';
-export const DEFAULT_TITLE = 'maverisks - Software, SaaS & Startup Tailwind Template';
+export const DEFAULT_URL = 'https://blog.mavericksai.tech';
+export const DEFAULT_TITLE = 'MaverisksAi - Nine specialists Legaltech. One command centre,Practice & matter management, Revisor Board, Assistant Researcher, LawTutor, Advisor, Compliance monitor, case manager , social media manager ,Compliance Monitor Pro, Stenographer, Report assistant , autonomous monitoring, Local roots, global reach, Research & AI, Litigation & compliance ';
 export const DEFAULT_DESCRIPTION =
-  'maverisks - the ultimate collection of 42+ premium Nextjs templates for SaaS businesses and startups. Built with Tailwind CSS, featuring responsive design, authentication flows, pricing pages, and modern UI components. Perfect for web applications and digital products.';
+  'MaverisksaAI - Specialist Legaltech agents that research, draft, review, monitor and strategise across legal, regulatory, governance, risk and compliance work for Contracts & documents';
 export const DEFAULT_IMAGE_URL =
-  'https://images.prismic.io/staticmania/aPD-K55xUNkB2D2X_og-image.jpg';
+  'https://res.cloudinary.com/dqi7g7lky/image/upload/v1798538621/MavericksAI-Global-GRC-and-Legal-AI-Platform-12-29-2026_01_55_AM_rkjrkb.png';
 
 const defaultMetadata: Metadata = {
   metadataBase: new URL(DEFAULT_URL),

@@ -49,7 +49,7 @@ const BlogDetailsContent: FC<BlogDetailsContentProps> = ({ blog }) => {
               </figure>
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
-              <div className="blog-details-markdown">
+              <div className="blog-details-markdown prose prose-invert max-w-none">
                 <ReactMarkdown rehypePlugins={[rehypeRaw, [rehypeSlug]]}>{blog?.content ?? ''}</ReactMarkdown>
               </div>
             </RevealAnimation>
