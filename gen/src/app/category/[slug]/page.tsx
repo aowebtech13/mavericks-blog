@@ -25,14 +25,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const category = await getCategoryBySlug(slug);
     if (category) {
       return {
-        title: `${category.name} - Blog | MavericksAI`,
-        description: `Browse posts in the ${category.name} category.`,
+        title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence',
+        description: 'Practical legal, governance, risk, and compliance briefings from MavericksAI, the African-founded global GRC and Legal AI platform usable in any jurisdiction.',
       };
     }
   } catch {
     // Fall through to default
   }
-  return { title: `Category - Blog | MavericksAI` };
+  return { title: 'MavericksAI Blog | Global GRC, Legal AI & Regulatory Intelligence' };
 }
 
 const CategoryPage = async ({ params, searchParams }: CategoryPageProps) => {
