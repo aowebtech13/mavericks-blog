@@ -2,7 +2,7 @@
 
 import { SearchIcon, CrossIcon } from '@/src/components/shared/icon';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 
 interface BlogSearchBoxProps {
@@ -20,12 +20,11 @@ const BlogSearchBox = (props: Readonly<BlogSearchBoxProps>) => {
     const q = value.trim();
     const params = new URLSearchParams(searchParams.toString());
     if (q) {
-      params.set('search', q);
+      router.push(`/search?q=${encodeURIComponent(q)}`);
     } else {
       params.delete('search');
+      router.push(`/?${params.toString()}`);
     }
-    params.delete('page');
-    router.push(`/?${params.toString()}`);
   };
 
   const handleReset = () => {
