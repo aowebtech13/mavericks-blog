@@ -20,6 +20,8 @@ export interface MobileMenuGroup {
   submenu: MobileMenuItem[];
 }
 
+import { COUNTRIES, type Country } from '@/src/data/countries';
+
 interface CategoryItem {
   label: string;
   href: string;
@@ -29,6 +31,7 @@ interface MobileMenuProps {
   menuData: MobileMenuGroup[];
   categories?: CategoryItem[];
   trendingLabels?: CategoryItem[];
+  countries?: Country[];
 }
 
 const MobileMenu = ({ menuData, categories = [], trendingLabels = [] }: MobileMenuProps) => {

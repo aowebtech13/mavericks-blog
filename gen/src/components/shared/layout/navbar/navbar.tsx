@@ -7,24 +7,27 @@ import { MobileMenuProvider } from '@/src/context/MobileMenuContext';
 import { cn } from '@/src/utils/cn';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import CountryDropdown from '@/src/components/blog/country-dropdown';
 
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'IMMIGRATION', href: '/category/immigration' },
   { label: 'CIVIL RIGHT', href: '/category/civil-right' },
   { label: 'CONTRACT AND BUSINESS', href: '/category/contract-and-business' },
-  { label: 'DEBT AND CONSUMER', href: '/category/debt-and-consumer' },
   { label: 'EMPLOYMENT', href: '/category/employment' },
-  { label: 'HOUSING', href: '/category/housing' },
   { label: 'FAMILY LAW', href: '/category/family-law' },
 ];
 
 const Navbar = () => {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentCategory = searchParams?.get('category') ?? '';
   const currentSearch = searchParams?.get('search') ?? '';
   const isHome = currentCategory === '' && currentSearch === '';
+  const [query, setQuery] = useState<string>('');
 
   // Convert NAV_ITEMS to CategoryItem format for mobile menu (exclude Home and Recent)
   const categoryItems = NAV_ITEMS.filter(item => item.label !== 'Home').map(item => ({
@@ -32,9 +35,15 @@ const Navbar = () => {
     href: item.href,
   }));
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+  };
+
   return (
     <MobileMenuProvider>
-<header
+      <header
         className={cn(
           'relative z-40 w-full border-b border-stroke-3/25 bg-background-4',
         )}
@@ -52,8 +61,9 @@ const Navbar = () => {
                 </figure>
               </Link>
             </div>
-            <nav className="hidden lg:flex items-center gap-8">
-              <ul className="flex items-center gap-10 text-sm uppercase tracking-wider font-normal">
+
+            <nav className="hidden lg:flex items-center gap-8 text-sm uppercase tracking-wider font-normal">
+              <ul className="flex items-center gap-8">
                 {NAV_ITEMS.map((item) => {
                   return (
                     <li key={item.label}>
@@ -77,7 +87,29 @@ const Navbar = () => {
                 })}
               </ul>
             </nav>
+
             <div className="flex items-center gap-3">
+              <form onSubmit={handleSearch} className="hidden md:flex items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 w-[203px]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={16}
+                  height={16}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="text-white/50 shrink-0"
+                >
+                  <circle cx={8} cy={8} r={7} stroke="currentColor" strokeWidth={1.5} />
+                  <path d="M12 12L14.5 14.5" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" />
+                </svg>
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search..."
+                  className="flex-1 bg-transparent text-sm text-white placeholder-white/30 outline-none w-full"
+                />
+              </form>
+              <CountryDropdown basePath={pathname} className="hidden md:block" />
               <MobileMenuButton />
             </div>
           </div>

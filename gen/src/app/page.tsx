@@ -73,6 +73,28 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     ? (typeof params.country === 'string' ? params.country : params.country[0])
     : null;
 
+  // Fetch hero posts from two different categories so the two carousels differ
+  let heroPostsA: BlogPost[] = [];
+  let heroPostsB: BlogPost[] = [];
+
+  if (categories.length >= 2) {
+    try {
+      const resA = await getPosts({ category: categories[0].id, per_page: 4 });
+      heroPostsA = apiPostsToBlogPosts(resA.data);
+    } catch {
+      heroPostsA = [];
+    }
+    try {
+      const resB = await getPosts({ category: categories[1].id, per_page: 4 });
+      heroPostsB = apiPostsToBlogPosts(resB.data);
+    } catch {
+      heroPostsB = [];
+    }
+  } else {
+    heroPostsA = [];
+    heroPostsB = [];
+  }
+
   const apiQueryParams: Record<string, string | number> = {};
   if (categoryName) {
     const cat = categories.find((c) => c.label === categoryName);
@@ -113,7 +135,7 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     ? (categories.find((c) => c.label === categoryName)?.slug ?? null)
     : null;
 
-  const heroPosts = posts.slice(0, 4).map((post) => ({
+  const heroPosts = heroPostsA.map((post) => ({
     title: post.title,
     category: post.category ?? 'Featured',
     imageSrc: post.thumbnail,
@@ -124,12 +146,28 @@ const BlogPage = async ({ searchParams }: BlogPageProps) => {
     excerpt: post.description,
     href: `/${post.slug}`,
   }));
+
+  const heroPostsSecondary = heroPostsB.map((post) => ({
+    title: post.title,
+    category: post.category ?? 'Featured',
+    imageSrc: post.thumbnail,
+    imageAlt: post.title ?? 'Hero story',
+    author: post.author,
+    authorImageSrc: post.authorImage,
+    date: post.publishDate,
+    excerpt: post.description,
+    href: `/${post.slug}`,
+  }));
+
   const remainingPosts = posts.slice(1);
 
   return (
     <>
       <TopBanner posts={posts} />
       <BlogHero posts={heroPosts} />
+      {heroPostsSecondary.length > 0 && (
+        <BlogHero posts={heroPostsSecondary} />
+      )}
       <FeaturedArticles
         posts={remainingPosts}
         allPosts={allPosts}

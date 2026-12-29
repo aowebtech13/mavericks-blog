@@ -78,7 +78,7 @@ const CountryDropdown = ({
         aria-label="Filter by country"
         aria-expanded={isOpen}
         className={cn(
-          'flex items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 text-sm text-white/80 transition-all duration-200 hover:bg-background-6',
+          'flex items-center gap-2 rounded-md border border-stroke-3/25 bg-background-3/40 px-3 py-2 text-sm text-white/80 transition-all duration-200 hover:bg-background-6 w-[135px]',
           isOpen && 'border-stroke-3/60 bg-background-6',
         )}
       >
@@ -98,10 +98,17 @@ const CountryDropdown = ({
           </>
         ) : (
           <>
-            <span className="flex size-4 items-center justify-center rounded-sm bg-white/10 text-[8px] font-bold">
-              All
+            <span className="relative inline-flex size-4 overflow-hidden rounded-sm">
+              <Image
+                src="https://flagcdn.com/w40/ca.png"
+                alt="Canada"
+                fill
+                sizes="16px"
+                className="object-cover"
+                unoptimized
+              />
             </span>
-            <span>Filter by country</span>
+            <span className="max-w-[140px] truncate">CA</span>
           </>
         )}
         <svg

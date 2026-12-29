@@ -113,7 +113,7 @@ const SearchPage = async ({ searchParams }: SearchPageProps) => {
             <h1 className="text-sora-heading-3 lg:text-sora-heading-1 font-normal text-white/90 tracking-tight mb-3">
               Search results for<span className="text-opai-cyan"> &quot;{searchValue}&quot;</span>
             </h1>
-            <p className="text-tagline-2 font-normal text-white/60">
+            <p className="text-tagline-2 font-normal text-opai-cyan/80">
               {posts.length} result{posts.length !== 1 ? 's' : ''} found
             </p>
           </div>
